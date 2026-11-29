@@ -1,18 +1,28 @@
 
-// Modules
 import {
     loadImage,
     clearCurrentImage,
     getCurrentImage,
-    formatFileSize
+    formatFileSize,
+    downloadResult
 } from "./image.js";
 
 import {
     initializeNavigation,
     showImagePreview,
     resetImageUI,
-    setProcessingStatus
+    setProcessingStatus,
+    showResult
 } from "./ui.js";
+
+import {
+    imageToTensor,
+    tensorToCanvas
+} from "./preprocessing.js";
+
+import {
+    runInference
+} from "./inference.js";
 
 
 // DOM elements
@@ -26,16 +36,27 @@ const processButton = document.getElementById("processButton");
 const downloadButton = document.getElementById("downloadButton");
 
 
+// Application state
+let currentResultCanvas = null;
+let isProcessing = false;
+
+
 // Initialize application
 initializeNavigation();
 
 
 // Open file selector
 selectImageButton.addEventListener("click", () => {
+
+    if (isProcessing) return;
+
     imageInput.click();
+
 });
 
 uploadArea.addEventListener("click", event => {
+
+    if (isProcessing) return;
 
     if (event.target.closest("button")) return;
 
@@ -61,13 +82,22 @@ imageInput.addEventListener("change", async event => {
 // Handle image loading
 async function handleImage(file) {
 
+    if (isProcessing) return;
+
     try {
 
         const image = await loadImage(file);
 
-        showImagePreview(image, formatFileSize(file.size));
+        currentResultCanvas = null;
+
+        showImagePreview(
+            image,
+            formatFileSize(file.size)
+        );
 
     } catch (error) {
+
+        console.error("Image loading error:", error);
 
         alert(error.message);
 
@@ -80,6 +110,9 @@ async function handleImage(file) {
 uploadArea.addEventListener("dragover", event => {
 
     event.preventDefault();
+
+    if (isProcessing) return;
+
     uploadArea.classList.add("drag-over");
 
 });
@@ -96,6 +129,8 @@ uploadArea.addEventListener("drop", async event => {
 
     uploadArea.classList.remove("drag-over");
 
+    if (isProcessing) return;
+
     const file = event.dataTransfer.files[0];
 
     if (file) {
@@ -108,28 +143,75 @@ uploadArea.addEventListener("drop", async event => {
 // Clear image
 clearImageButton.addEventListener("click", () => {
 
+    if (isProcessing) return;
+
     clearCurrentImage();
+
+    currentResultCanvas = null;
+
     resetImageUI();
 
 });
 
 
-// Processing placeholder
-processButton.addEventListener("click", () => {
+// Process image
+processButton.addEventListener("click", async () => {
 
     const image = getCurrentImage();
 
-    if (!image) return;
+    if (!image || isProcessing) return;
 
-    setProcessingStatus("Procesamiento pendiente de integración");
+    isProcessing = true;
+    processButton.disabled = true;
+    downloadButton.disabled = true;
+
+    try {
+
+        // Preprocessing
+        setProcessingStatus("Preparando imagen...");
+
+        const prepared = imageToTensor(image.element);
+
+        // Inference
+        setProcessingStatus("Ejecutando Real-ESRGAN...");
+
+        const output = await runInference(prepared.tensor);
+
+        // Postprocessing
+        setProcessingStatus("Generando resultado...");
+
+        const resultCanvas = tensorToCanvas(output, prepared);
+
+        currentResultCanvas = resultCanvas;
+
+        // Display result
+        showResult(resultCanvas);
+
+    } catch (error) {
+
+        console.error("Processing error:", error);
+
+        setProcessingStatus("Error en el procesamiento");
+
+        alert("No se pudo procesar la imagen. Revisa la consola.");
+
+    } finally {
+
+        isProcessing = false;
+
+        processButton.disabled = !getCurrentImage();
+
+    }
 
 });
 
 
-// Download placeholder
+// Download result
 downloadButton.addEventListener("click", () => {
 
-    // Will be implemented when image processing is integrated.
+    if (isProcessing || !currentResultCanvas) return;
+
+    downloadResult(currentResultCanvas);
 
 });
 
@@ -138,5 +220,7 @@ downloadButton.addEventListener("click", () => {
 window.addEventListener("pagehide", () => {
 
     clearCurrentImage();
+
+    currentResultCanvas = null;
 
 });

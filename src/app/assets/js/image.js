@@ -11,7 +11,7 @@ export async function loadImage(file) {
         "image/webp"
     ];
 
-    if (!allowedTypes.includes(file.type)) {
+    if (!file || !allowedTypes.includes(file.type)) {
         throw new Error("Selecciona una imagen JPG, PNG o WEBP.");
     }
 
@@ -33,6 +33,7 @@ export async function loadImage(file) {
     } catch (error) {
 
         URL.revokeObjectURL(imageURL);
+
         throw new Error("No se pudo cargar la imagen.");
 
     }
@@ -45,6 +46,7 @@ export async function loadImage(file) {
     currentImage = {
         file: file,
         url: imageURL,
+        element: image,
         width: image.naturalWidth,
         height: image.naturalHeight
     };
@@ -55,7 +57,9 @@ export async function loadImage(file) {
 
 // Get current image
 export function getCurrentImage() {
+
     return currentImage;
+
 }
 
 
@@ -63,8 +67,11 @@ export function getCurrentImage() {
 export function clearCurrentImage() {
 
     if (currentImage) {
+
         URL.revokeObjectURL(currentImage.url);
+
         currentImage = null;
+
     }
 
 }
@@ -74,8 +81,54 @@ export function clearCurrentImage() {
 export function formatFileSize(bytes) {
 
     if (bytes < 1024 * 1024) {
+
         return `${(bytes / 1024).toFixed(1)} KB`;
+
     }
 
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+
+}
+
+
+// Download processed image
+export function downloadResult(canvas) {
+
+    if (!currentImage || !canvas) return;
+
+    const filename = currentImage.file.name
+        .replace(/\.[^/.]+$/, "");
+
+    canvas.toBlob(blob => {
+
+        if (!blob) {
+
+            console.error("No se pudo generar la imagen.");
+
+            alert("No se pudo generar la imagen para descargar.");
+
+            return;
+
+        }
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = `${filename}-enhanced.png`;
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        // Release URL after download starts
+        setTimeout(() => {
+            URL.revokeObjectURL(url);
+        }, 1000);
+
+    }, "image/png");
+
 }

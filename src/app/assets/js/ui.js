@@ -131,3 +131,19 @@ export function setProcessButtonEnabled(enabled) {
 export function setDownloadButtonEnabled(enabled) {
     document.getElementById("downloadButton").disabled = !enabled;
 }
+
+
+// Display processed image
+export function showResult(canvas) {
+
+    const resultImage = document.getElementById("resultImage");
+    const resultPlaceholder = document.getElementById("resultPlaceholder");
+
+    resultImage.src = canvas.toDataURL("image/png");
+
+    resultImage.classList.remove("hidden");
+    resultPlaceholder.classList.add("hidden");
+
+    setProcessingStatus("Procesamiento completado");
+    setDownloadButtonEnabled(true);
+}
