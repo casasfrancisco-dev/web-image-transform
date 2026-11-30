@@ -1,4 +1,5 @@
 
+import { tileToTensor } from "./preprocessing.js";
 import * as ort from "onnxruntime-web/webgpu";
 
 const MODEL_URL =
@@ -76,3 +77,21 @@ export async function runInference(inputTensor) {
     }
 
 }
+
+
+ 
+// Run inference on a single tile
+export async function runTileInference(tile) {
+
+    if (!tile) {
+        throw new Error("No se recibió un bloque.");
+    }
+
+    const inputTensor = tileToTensor(tile);
+
+    const output = await runInference(inputTensor);
+
+    return output;
+
+}
+

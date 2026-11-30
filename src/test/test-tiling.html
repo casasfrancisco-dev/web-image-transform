@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Test Tiling</title>
+</head>
+
+<body>
+
+    <h2>Prueba de generación y reconstrucción de bloques</h2>
+
+    <input type="file" id="imageInput" accept="image/*">
+
+    <div id="results"></div>
+
+    <div id="preview"></div>
+
+    <script type="module">
+
+        import {
+            generateTiles,
+            cropTileOutput,
+            reconstructImage
+        } from "../app/assets/js/preprocessing.js";
+
+        import {
+            runTileInference
+        } from "../app/assets/js/inference.js";
+
+        const imageInput = document.getElementById("imageInput");
+        const results = document.getElementById("results");
+        const preview = document.getElementById("preview");
+
+        imageInput.addEventListener("change", () => {
+
+            const file = imageInput.files[0];
+
+            if (!file) return;
+
+            const image = new Image();
+
+            image.onload = async () => {
+
+                try {
+
+                    // Generate tiles
+                    const tiles = generateTiles(image);
+
+                    // Store processed tiles
+                    const processedTiles = [];
+
+                    console.log("Imagen original:", {
+                        width: image.naturalWidth,
+                        height: image.naturalHeight
+                    });
+
+                    console.log("Total de bloques:", tiles.length);
+
+                    // Process and crop tiles sequentially
+                    for (let i = 0; i < tiles.length; i++) {
+
+                        const tile = tiles[i];
+
+                        // Run inference
+                        const output = await runTileInference(tile);
+
+                        // Crop output
+                        const croppedTile = cropTileOutput(
+                            output,
+                            tile,
+                            image.naturalWidth,
+                            image.naturalHeight
+                        );
+
+                        // Store processed tile
+                        processedTiles.push({
+                            tile,
+                            canvas: croppedTile
+                        });
+
+                        console.log(`Bloque ${i + 1}:`, {
+                            x: tile.x,
+                            y: tile.y,
+                            croppedWidth: croppedTile.width,
+                            croppedHeight: croppedTile.height
+                        });
+
+                    }
+
+                    // Reconstruct final image
+                    const finalImage = reconstructImage(
+                        processedTiles,
+                        image.naturalWidth,
+                        image.naturalHeight
+                    );
+
+                    console.log("Imagen reconstruida:", {
+                        width: finalImage.width,
+                        height: finalImage.height
+                    });
+
+                    // Show final image
+                    preview.innerHTML = "";
+                    preview.appendChild(finalImage);
+
+                    // Allow image download
+                    const downloadButton = document.createElement("button");
+
+                    downloadButton.textContent = "Descargar imagen";
+
+                    downloadButton.addEventListener("click", () => {
+
+                        const link = document.createElement("a");
+
+                        link.download = "image-enhanced.png";
+                        link.href = finalImage.toDataURL("image/png");
+
+                        link.click();
+
+                    });
+
+                    preview.appendChild(downloadButton);
+
+                    results.innerHTML = `
+                        <p>Imagen original: ${image.naturalWidth} × ${image.naturalHeight}</p>
+                        <p>Total de bloques: ${tiles.length}</p>
+                        <p>Imagen final: ${finalImage.width} × ${finalImage.height}</p>
+                        <p>Reconstrucción completada.</p>
+                    `;
+
+                } catch (error) {
+
+                    console.error("Error:", error);
+
+                    results.innerHTML = `
+                        <p>Error: ${error.message}</p>
+                    `;
+
+                } finally {
+
+                    URL.revokeObjectURL(image.src);
+
+                }
+
+            };
+
+            image.src = URL.createObjectURL(file);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -18,12 +18,13 @@ import {
 } from "./ui.js";
 
 import {
-    imageToTensor,
-    tensorToCanvas
+    generateTiles,
+    cropTileOutput,
+    reconstructImage
 } from "./preprocessing.js";
 
 import {
-    runInference
+    runTileInference
 } from "./inference.js";
 
 
@@ -156,7 +157,7 @@ clearImageButton.addEventListener("click", () => {
 });
 
 
-// Process image
+// Process image using tiling
 processButton.addEventListener("click", async () => {
 
     const image = getCurrentImage();
@@ -164,40 +165,80 @@ processButton.addEventListener("click", async () => {
     if (!image || isProcessing) return;
 
     isProcessing = true;
+
     processButton.disabled = true;
     downloadButton.disabled = true;
 
     try {
 
-        // Preprocessing
-        setProcessingStatus("Preparando imagen...");
+        // Generate tiles
+        setProcessingStatus("Dividiendo imagen en bloques...");
 
-        const prepared = imageToTensor(image.element);
+        const tiles = generateTiles(image.element);
 
-        // Inference
-        setProcessingStatus("Ejecutando Real-ESRGAN...");
+        const processedTiles = [];
 
-        const output = await runInference(prepared.tensor);
+        // Process each tile
+        for (let i = 0; i < tiles.length; i++) {
 
-        // Postprocessing
-        setProcessingStatus("Generando resultado...");
+            const tile = tiles[i];
 
-        const resultCanvas = tensorToCanvas(output, prepared);
+            setProcessingStatus(
+                `Procesando bloque ${i + 1} de ${tiles.length}...`
+            );
+
+            // Inference
+            const output = await runTileInference(tile);
+
+            // Crop tile output
+            const croppedTile = cropTileOutput(
+                output,
+                tile,
+                image.element.naturalWidth,
+                image.element.naturalHeight
+            );
+
+            processedTiles.push({
+                tile,
+                canvas: croppedTile
+            });
+
+        }
+
+        // Reconstruct final image
+        setProcessingStatus("Reconstruyendo imagen final...");
+
+        const resultCanvas = reconstructImage(
+            processedTiles,
+            image.element.naturalWidth,
+            image.element.naturalHeight
+        );
 
         currentResultCanvas = resultCanvas;
 
         // Display result
         showResult(resultCanvas);
 
+        setProcessingStatus("Procesamiento completado.");
+
     } catch (error) {
+
         console.error("Processing error:", error);
+
         currentResultCanvas = null;
+
         setDownloadButtonEnabled(false);
+
         setProcessingStatus("Error en el procesamiento");
+
         alert("No se pudo procesar la imagen. Revisa la consola.");
+
     } finally {
+
         isProcessing = false;
+
         setProcessButtonEnabled(!!getCurrentImage());
+
     }
 
 });
