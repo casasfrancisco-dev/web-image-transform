@@ -1,0 +1,280 @@
+
+<section class="page info-page" id="flow">
+
+    <div class="features-page">
+
+        <!-- Header -->
+        <div class="page-header">
+
+            <h2>ARQUITECTURA DE LA APLICACIÓN</h2>
+
+            <h1>Flujo de procesamiento</h1>
+
+            <p>
+                La aplicación realiza una serie de operaciones para
+                transformar una imagen original en una versión de
+                mayor resolución mediante el modelo Real-ESRGAN.
+            </p>
+
+            <p>
+                El procesamiento comprende la división de la imagen
+                en bloques, su conversión a tensores, la inferencia
+                del modelo y la reconstrucción del resultado.
+            </p>
+
+        </div>
+
+        <hr class="flow-divider">
+        <!-- Workflow diagram -->
+        <section class="flow-section">
+
+            <h2>Etapas del procesamiento</h2>
+            <p>
+                El siguiente diagrama representa la secuencia de
+                operaciones que se ejecutan durante la transformación
+                de la imagen.
+            </p>
+
+            <div class="flow-diagram">
+
+                <div class="flow-step">
+                    <div class="flow-icon">
+                        <i class="ti ti-upload"></i>
+                    </div>
+                    <div class="flow-content">
+                        <span>ETAPA 01</span>
+                        <h3>Carga de imagen</h3>
+                        <p>Selección de una imagen PNG, JPG o WEBP.</p>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">
+                    <i class="ti ti-arrow-down"></i>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-icon">
+                        <i class="ti ti-grid-dots"></i>
+                    </div>
+                    <div class="flow-content">
+                        <span>ETAPA 02</span>
+                        <h3>División en bloques (Tiling)</h3>
+                        <p>Bloques de 384 × 384 píxeles con superposición de 32 píxeles.</p>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">
+                    <i class="ti ti-arrow-down"></i>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-icon">
+                        <i class="ti ti-brackets"></i>
+                    </div>
+                    <div class="flow-content">
+                        <span>ETAPA 03</span>
+                        <h3>Conversión a Tensor</h3>
+                        <p>Preparación de los datos para la red neuronal.</p>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">
+                    <i class="ti ti-arrow-down"></i>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-icon">
+                        <i class="ti ti-brain"></i>
+                    </div>
+                    <div class="flow-content">
+                        <span>ETAPA 04</span>
+                        <h3>Inferencia con Real-ESRGAN</h3>
+                        <p>Procesamiento mediante ONNX Runtime Web y WebGPU.</p>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">
+                    <i class="ti ti-arrow-down"></i>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-icon">
+                        <i class="ti ti-crop"></i>
+                    </div>
+                    <div class="flow-content">
+                        <span>ETAPA 05</span>
+                        <h3>Postprocesamiento</h3>
+                        <p>Recorte de superposición y relleno de los bloques.</p>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">
+                    <i class="ti ti-arrow-down"></i>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-icon">
+                        <i class="ti ti-layout-grid"></i>
+                    </div>
+                    <div class="flow-content">
+                        <span>ETAPA 06</span>
+                        <h3>Reconstrucción</h3>
+                        <p>Integración de los bloques en un nuevo lienzo.</p>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">
+                    <i class="ti ti-arrow-down"></i>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-icon">
+                        <i class="ti ti-download"></i>
+                    </div>
+                    <div class="flow-content">
+                        <span>ETAPA 07</span>
+                        <h3>Resultado final</h3>
+                        <p>Visualización y descarga de la imagen mejorada x4.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Image loading -->
+        <section class="flow-section">
+
+            <h2>01. Carga de imagen</h2>
+
+            <p>
+                El proceso comienza cuando el usuario selecciona una
+                imagen desde su dispositivo. 
+            </p>
+            <p>La aplicación admite archivos en formatos PNG, JPG y WEBP.</p>
+
+            <p>
+                Una vez cargada, la imagen se utiliza como entrada
+                para las siguientes etapas del procesamiento.
+            </p>
+
+        </section>
+
+
+        <!-- Tiling -->
+        <section class="flow-section">
+            <h2>02. División de imágenes (Tiling)</h2>
+
+            <p>
+                Para procesar imágenes de diferentes dimensiones,
+                la aplicación divide la imagen original en bloques
+                de 384 × 384 píxeles.
+            </p>
+
+            <p>
+                Cada bloque utiliza una superposición de 32 píxeles
+                con las regiones adyacentes. Esto permite reducir
+                las discontinuidades visibles durante la reconstrucción.
+            </p>
+
+            <!-- Imagen ilustrativa de Tiling -->
+            <div class="flow-image-placeholder">
+                Imagen ilustrativa: división de una imagen en bloques
+            </div>
+        </section>
+
+        <!-- Tensor -->
+        <section class="flow-section">
+            <h2>03. Conversión a Tensor</h2>
+
+            <p>
+                Antes de ejecutar el modelo, cada bloque se convierte
+                en un tensor, una estructura numérica que organiza
+                los valores de los píxeles para que puedan ser
+                procesados por la red neuronal.
+            </p>
+
+            <p>
+                La entrada del modelo utiliza las siguientes dimensiones:
+            </p>
+
+            <p class="flow-code">
+                [1, 3, 384, 384]
+            </p>
+
+            <p>
+                Estas dimensiones representan el tamaño del lote,
+                los tres canales de color RGB, la altura y el ancho.
+            </p>
+
+            <!-- Imagen ilustrativa de Tensor -->
+            <div class="flow-image-placeholder">
+                Imagen ilustrativa: estructura del tensor
+            </div>
+        </section>
+
+        <!-- Inference -->
+        <section class="flow-section">
+            <h2>04. Inferencia del modelo</h2>
+
+            <p>
+                Una vez preparado el tensor, se ejecuta la inferencia
+                mediante el modelo Real-ESRGAN en formato ONNX.
+            </p>
+
+            <p>
+                ONNX Runtime Web administra la ejecución del modelo,
+                mientras que WebGPU permite aprovechar los recursos
+                de procesamiento gráfico del dispositivo compatible.
+            </p>
+
+            <p>
+                Cada bloque procesado obtiene una resolución cuatro
+                veces mayor en ancho y alto.
+            </p>
+
+            <!-- Imagen ilustrativa de inferencia -->
+            <div class="flow-image-placeholder">
+                Imagen ilustrativa: ejecución del modelo
+            </div>
+        </section>
+
+        <!-- Reconstruction -->
+        <section class="flow-section">
+            <h2>05. Reconstrucción de la imagen</h2>
+
+            <p>
+                Después de la inferencia, se recortan las regiones
+                de superposición y el relleno adicional de los bloques.
+            </p>
+
+            <p>
+                Posteriormente, los bloques procesados se integran
+                en un nuevo lienzo, respetando sus coordenadas
+                originales y el factor de escalado x4.
+            </p>
+
+            <!-- Imagen ilustrativa de reconstrucción -->
+            <div class="flow-image-placeholder">
+                Imagen ilustrativa: integración de bloques
+            </div>
+        </section>
+
+        <!-- Final -->
+        <section class="flow-section">
+            <h2>06. Resultado final</h2>
+
+            <p>
+                Una vez reconstruida la imagen, la aplicación
+                presenta el resultado y habilita su descarga.
+            </p>
+
+            <!-- Comparación de imagen original y mejorada -->
+            <div class="flow-image-placeholder">
+                Comparación: imagen original y resultado x4
+            </div>
+        </section>
+
+    </div>
+
+</section>

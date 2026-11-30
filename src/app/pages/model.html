@@ -1,0 +1,231 @@
+
+<section class="page info-page" id="model">
+
+    <div class="features-page">
+
+        <!-- Header -->
+        <div class="page-header">
+            <span class="badge bg-blue-lt">MODELO DE INTELIGENCIA ARTIFICIAL</span>
+            <h1>Real-ESRGAN</h1>
+            <p>
+                Restauración y superresolución de imágenes mediante
+                redes neuronales profundas.
+            </p>
+        </div>
+
+        <!-- Introduction -->
+        <div class="feature-card">
+            <h2>¿Qué es Real-ESRGAN?</h2>
+
+            <p>
+                Real-ESRGAN es un método de restauración de imágenes
+                basado en aprendizaje profundo, desarrollado para
+                mejorar imágenes degradadas y generar versiones de
+                mayor resolución.
+            </p>
+
+            <p>
+                Su enfoque está orientado a escenarios del mundo real,
+                donde las imágenes pueden presentar ruido, desenfoque,
+                compresión y pérdida de detalles.
+            </p>
+
+            <p>
+                A diferencia de los métodos tradicionales de interpolación,
+                que calculan nuevos píxeles a partir de los existentes,
+                los modelos de superresolución pueden aprender patrones
+                visuales y generar detalles mediante inferencia.
+            </p>
+        </div>
+
+        <!-- Super Resolution -->
+        <div class="feature-card">
+            <h2>Superresolución de imágenes</h2>
+
+            <p>
+                La superresolución (Super-Resolution) es una técnica
+                computacional que busca aumentar la resolución espacial
+                de una imagen, conservando o reconstruyendo información
+                visual relevante.
+            </p>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <h3>Imagen de entrada</h3>
+                    <div class="text-center">
+                        <i class="ti ti-photo"
+                           style="font-size: 64px;"></i>
+                        <h2>480 × 360</h2>
+                        <p>Resolución original</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Imagen de salida</h3>
+                    <div class="text-center">
+                        <i class="ti ti-photo-check"
+                           style="font-size: 64px;"></i>
+                        <h2>1920 × 1440</h2>
+                        <p>Resolución mejorada</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p>
+                El objetivo no es únicamente aumentar el tamaño,
+                sino producir una representación visual con mayor
+                nivel de detalle.
+            </p>
+        </div>
+
+        <!-- Model architecture -->
+        <div class="feature-card">
+            <h2>¿Cómo funciona el modelo?</h2>
+
+            <p>
+                El modelo recibe una imagen y utiliza una red neuronal
+                convolucional para procesar sus características
+                visuales y generar una representación de mayor resolución.
+            </p>
+
+            <div class="features-grid">
+
+                <div class="feature-card text-center">
+                    <i class="ti ti-photo"
+                       style="font-size: 42px;"></i>
+                    <h3>1. Entrada</h3>
+                    <p>Imagen de baja resolución.</p>
+                </div>
+
+                <div class="feature-card text-center">
+                    <i class="ti ti-brain"
+                       style="font-size: 42px;"></i>
+                    <h3>2. Inferencia</h3>
+                    <p>Procesamiento mediante la red neuronal.</p>
+                </div>
+
+                <div class="feature-card text-center">
+                    <i class="ti ti-sparkles"
+                       style="font-size: 42px;"></i>
+                    <h3>3. Reconstrucción</h3>
+                    <p>Generación de una imagen de mayor resolución.</p>
+                </div>
+
+            </div>
+
+            <p>
+                La versión utilizada en este proyecto,
+                <strong>realesr-general-x4v3</strong>, emplea una
+                arquitectura SRVGGNetCompact y está diseñada para
+                restauración general de imágenes con escalado x4.
+            </p>
+        </div>
+
+        <!-- Scale -->
+        <div class="feature-card">
+            <h2>Escalado x4</h2>
+
+            <p>
+                La implementación utiliza un factor de escala de cuatro
+                en cada dimensión espacial. Esto significa que el ancho
+                y el alto de la imagen se multiplican por cuatro.
+            </p>
+
+            <div class="features-grid">
+
+                <div class="feature-card text-center">
+                    <h3>Ancho</h3>
+                    <h2>480 → 1920</h2>
+                    <p>4 veces mayor</p>
+                </div>
+
+                <div class="feature-card text-center">
+                    <h3>Alto</h3>
+                    <h2>360 → 1440</h2>
+                    <p>4 veces mayor</p>
+                </div>
+
+            </div>
+
+            <p>
+                Por lo tanto, la imagen resultante contiene cuatro veces
+                más píxeles en cada dimensión, equivalentes a dieciséis
+                veces el número total de píxeles de la imagen original.
+            </p>
+        </div>
+
+        <!-- Project implementation -->
+        <div class="feature-card">
+            <h2>Implementación en Web Image Transform</h2>
+
+            <p>
+                Para integrar el modelo en una aplicación web,
+                se utiliza una versión convertida al formato ONNX,
+                lo que permite ejecutar la inferencia mediante
+                ONNX Runtime Web.
+            </p>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <i class="ti ti-file-code"
+                       style="font-size: 36px;"></i>
+                    <h3>ONNX</h3>
+                    <p>
+                        Formato interoperable para representar y ejecutar
+                        modelos de aprendizaje automático.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <i class="ti ti-device-desktop"
+                       style="font-size: 36px;"></i>
+                    <h3>ONNX Runtime Web</h3>
+                    <p>
+                        Motor que permite ejecutar el modelo directamente
+                        desde el navegador.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <i class="ti ti-gpu"
+                       style="font-size: 36px;"></i>
+                    <h3>WebGPU</h3>
+                    <p>
+                        API que permite aprovechar la GPU compatible
+                        para acelerar las operaciones de inferencia.
+                    </p>
+                </div>
+
+            </div>
+
+            <p>
+                De esta manera, el procesamiento se realiza en el
+                navegador del usuario, sin necesidad de enviar las
+                imágenes a un servidor para ejecutar el modelo.
+            </p>
+        </div>
+
+        <!-- Reference -->
+        <div class="feature-card">
+            <h2>Referencia</h2>
+
+            <p>
+                Wang, X., Xie, L., Dong, C., & Shan, Y.
+                (2021). <em>Real-ESRGAN: Training Real-World Blind
+                Super-Resolution with Pure Synthetic Data.</em>
+            </p>
+
+            <a href="https://github.com/xinntao/Real-ESRGAN"
+               target="_blank"
+               rel="noopener noreferrer">
+                Repositorio oficial de Real-ESRGAN
+                <i class="ti ti-external-link"></i>
+            </a>
+        </div>
+
+    </div>
+
+</section>

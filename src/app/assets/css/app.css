@@ -696,3 +696,212 @@ small, div {
         position: static;
     }
 }
+
+
+/* Processing Flow Diagram */
+
+.flow-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px; /* Antes: 10px */
+    max-width: 850px;
+    margin: 32px auto 10px;
+}
+
+.flow-step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px;
+    background: var(--panel-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.flow-step:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+}
+
+.flow-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    background: rgba(52, 120, 229, 0.15);
+    color: #83b4ff;
+    border-radius: 12px;
+    font-size: 30px;
+}
+
+.flow-content span {
+    display: block;
+    margin-bottom: 5px;
+    color: #83b4ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.flow-content h3 {
+    margin: 0 0 6px;
+    color: var(--text-primary);
+    font-size: 17px;
+}
+
+.flow-content p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.flow-arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--accent);
+    font-size: 24px;
+    height: 22px;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+
+    .flow-step {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .flow-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 24px;
+    }
+
+    .flow-content h3 {
+        font-size: 15px;
+    }
+
+    .flow-content p {
+        font-size: 13px;
+    }
+
+}
+
+
+.flow-step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px;
+    background: #10141c;
+    border: 1px solid #354158;
+    border-radius: 10px;
+    transition: border-color 0.2s ease,
+                transform 0.2s ease,
+                background 0.2s ease;
+}
+
+.flow-step:hover {
+    background: #171e2a;
+    border-color: var(--accent);
+    transform: translateX(4px);
+}
+
+
+.flow-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    background: #202f49;
+    color: #83b4ff;
+    border: 1px solid #354e73;
+    border-radius: 12px;
+    font-size: 30px;
+}
+
+/* Separación entre secciones del flujo de procesamiento */
+#flow .features-page {
+    display: grid;
+    row-gap: 24px;
+}
+
+
+/* ========================================
+   PROCESSING FLOW
+======================================== */
+
+#flow .page-header {
+    margin-bottom: 30px;
+}
+
+#flow .page-header h2 {
+    margin-bottom: 12px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+#flow .page-header h1 {
+    margin-bottom: 12px;
+}
+
+#flow .flow-section {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#flow .flow-section h2 {
+    margin-bottom: 18px;
+    color: #e2e8f0;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+#flow .flow-section p {
+    max-width: 900px;
+    margin-bottom: 14px;
+    line-height: 1.8;
+}
+
+#flow .flow-section p:last-child {
+    margin-bottom: 0;
+}
+
+/* Separador entre introducción y diagrama */
+#flow .flow-diagram {
+    /*border-top: 1px solid var(--border-color);*/
+    padding-top: 28px;
+    margin-top: 24px;
+}
+
+#flow .page-header {
+    margin-bottom: 8px;
+}
+
+#flow .flow-divider {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 16px 0;
+    opacity: 1;
+}
+
+#flow .flow-section {
+    padding-top: 12px;
+}
+
+#flow .flow-section h2 {
+    margin-bottom: 12px;
+}

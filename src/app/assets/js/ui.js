@@ -4,9 +4,14 @@ export function initializeNavigation() {
 
     const navLinks = document.querySelectorAll(".nav-link");
     const transformPage = document.getElementById("transform");
-    const featuresContainer = document.getElementById("featuresContainer");
+    const pageContainer = document.getElementById("featuresContainer");
 
-    let featuresLoaded = false;
+    const pageFiles = {
+        model: "pages/model.html",
+        flow: "pages/processing-flow.html"
+    };
+
+    const loadedPages = {};
 
     navLinks.forEach(button => {
 
@@ -14,40 +19,50 @@ export function initializeNavigation() {
 
             const page = button.dataset.page;
 
-            if (page === "features" && !featuresLoaded) {
+            // Load information page
+            if (page !== "transform") {
 
                 try {
-                    const response = await fetch("pages/features.html");
+                    if (!loadedPages[page]) {
 
-                    if (!response.ok) {
-                        throw new Error("Error al cargar Funcionalidades");
+                        const response = await fetch(pageFiles[page]);
+
+                        if (!response.ok) {
+                            throw new Error(`Error al cargar ${page}`);
+                        }
+
+                        loadedPages[page] = await response.text();
                     }
 
-                    featuresContainer.innerHTML = await response.text();
-                    featuresLoaded = true;
+                    pageContainer.innerHTML = loadedPages[page];
 
                 } catch (error) {
                     console.error(error);
-                    alert("No se pudo cargar la página de Funcionalidades.");
+                    alert("No se pudo cargar la página.");
                     return;
                 }
             }
 
+            // Update navigation
             navLinks.forEach(item => item.classList.remove("active"));
             button.classList.add("active");
 
+            // Hide all pages
             document.querySelectorAll(".page")
                 .forEach(item => item.classList.remove("active"));
 
+            // Show selected page
             if (page === "transform") {
                 transformPage.classList.add("active");
             } else {
-                document.getElementById("features").classList.add("active");
+                document.getElementById(page).classList.add("active");
             }
+
         });
 
     });
 }
+
 
 
 // Image preview
