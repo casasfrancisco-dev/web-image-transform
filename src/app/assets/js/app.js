@@ -12,7 +12,9 @@ import {
     showImagePreview,
     resetImageUI,
     setProcessingStatus,
-    showResult
+    showResult,
+    setProcessButtonEnabled,
+    setDownloadButtonEnabled
 } from "./ui.js";
 
 import {
@@ -188,19 +190,14 @@ processButton.addEventListener("click", async () => {
         showResult(resultCanvas);
 
     } catch (error) {
-
         console.error("Processing error:", error);
-
+        currentResultCanvas = null;
+        setDownloadButtonEnabled(false);
         setProcessingStatus("Error en el procesamiento");
-
         alert("No se pudo procesar la imagen. Revisa la consola.");
-
     } finally {
-
         isProcessing = false;
-
-        processButton.disabled = !getCurrentImage();
-
+        setProcessButtonEnabled(!!getCurrentImage());
     }
 
 });
