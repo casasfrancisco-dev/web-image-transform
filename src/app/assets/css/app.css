@@ -905,3 +905,19 @@ small, div {
 #flow .flow-section h2 {
     margin-bottom: 12px;
 }
+
+/* Processing flow images */
+#flow .flow-image {
+    width: 100%;
+    max-width: 700px;
+    margin: 24px auto 10px;
+    text-align: center;
+}
+
+#flow .flow-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}

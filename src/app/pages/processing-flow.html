@@ -157,29 +157,37 @@
                 Una vez cargada, la imagen se utiliza como entrada
                 para las siguientes etapas del procesamiento.
             </p>
-
+            <div class="flow-image">
+                <img src="assets/images/processing-flow/01-carga-de-imagen.jpg"
+                            alt="Carga de imagen">
+            </div>
         </section>
-
 
         <!-- Tiling -->
         <section class="flow-section">
             <h2>02. División de imágenes (Tiling)</h2>
 
-            <p>
-                Para procesar imágenes de diferentes dimensiones,
-                la aplicación divide la imagen original en bloques
-                de 384 × 384 píxeles.
-            </p>
+            <div class="flow-content-grid">
 
-            <p>
-                Cada bloque utiliza una superposición de 32 píxeles
-                con las regiones adyacentes. Esto permite reducir
-                las discontinuidades visibles durante la reconstrucción.
-            </p>
+                <div class="flow-text">
+                    <p>
+                        Para procesar imágenes de diferentes dimensiones,
+                        la aplicación divide la imagen original en bloques
+                        de 384 × 384 píxeles.
+                    </p>
 
-            <!-- Imagen ilustrativa de Tiling -->
-            <div class="flow-image-placeholder">
-                Imagen ilustrativa: división de una imagen en bloques
+                    <p>
+                        Cada bloque utiliza una superposición de 32 píxeles
+                        con las regiones adyacentes. Esto permite reducir
+                        las discontinuidades visibles durante la reconstrucción.
+                    </p>
+                </div>
+
+                <div class="flow-image">
+                    <img src="assets/images/processing-flow/02-division-de-imagenes-tiling.jpg"
+                        alt="División de imágenes en bloques mediante Tiling">
+                </div>
+
             </div>
         </section>
 
@@ -207,9 +215,9 @@
                 los tres canales de color RGB, la altura y el ancho.
             </p>
 
-            <!-- Imagen ilustrativa de Tensor -->
-            <div class="flow-image-placeholder">
-                Imagen ilustrativa: estructura del tensor
+            <div class="flow-image">
+                <img src="assets/images/processing-flow/03-conversion-a-tensor.jpg"
+                    alt="Conversión de imagen a tensor">
             </div>
         </section>
 
@@ -233,9 +241,9 @@
                 veces mayor en ancho y alto.
             </p>
 
-            <!-- Imagen ilustrativa de inferencia -->
-            <div class="flow-image-placeholder">
-                Imagen ilustrativa: ejecución del modelo
+            <div class="flow-image">
+                <img src="assets/images/processing-flow/04-inferencia-del-modelo.jpg"
+                    alt="Inferencia mediante el modelo Real-ESRGAN">
             </div>
         </section>
 
@@ -254,9 +262,9 @@
                 originales y el factor de escalado x4.
             </p>
 
-            <!-- Imagen ilustrativa de reconstrucción -->
-            <div class="flow-image-placeholder">
-                Imagen ilustrativa: integración de bloques
+            <div class="flow-image">
+                <img src="assets/images/processing-flow/05-reconstruccion-de-la-imagen.jpg"
+                    alt="Reconstrucción de la imagen mediante bloques procesados">
             </div>
         </section>
 
@@ -269,9 +277,9 @@
                 presenta el resultado y habilita su descarga.
             </p>
 
-            <!-- Comparación de imagen original y mejorada -->
-            <div class="flow-image-placeholder">
-                Comparación: imagen original y resultado x4
+            <div class="flow-image">
+                <img src="assets/images/processing-flow/06-resultado-final.jpg"
+                    alt="Comparación del resultado de superresolución x4">
             </div>
         </section>
 
