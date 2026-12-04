@@ -7,10 +7,10 @@ export function initializeNavigation() {
     const pageContainer = document.getElementById("featuresContainer");
 
     const pageFiles = {
-        model: "pages/model.html",
-        flow: "pages/processing-flow.html"
+        model: `${import.meta.env.BASE_URL}pages/model.html`,
+        flow: `${import.meta.env.BASE_URL}pages/processing-flow.html`
     };
-
+    
     const loadedPages = {};
 
     navLinks.forEach(button => {
