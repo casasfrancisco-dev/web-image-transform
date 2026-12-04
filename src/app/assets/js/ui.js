@@ -75,6 +75,8 @@ export function showImagePreview(image, formattedSize) {
     const comparisonOriginal = document.getElementById("comparisonOriginal");
 
     const imageInfo = document.getElementById("imageInfo");
+    document.getElementById("originalDimensions").textContent =
+    `${image.width} × ${image.height} px`;
 
     originalImage.src = image.url;
     comparisonOriginal.src = image.url;
@@ -97,6 +99,9 @@ export function showImagePreview(image, formattedSize) {
 
 // Reset interface
 export function resetImageUI() {
+
+    document.getElementById("originalDimensions").textContent = "—";
+    document.getElementById("resultDimensions").textContent = "—";
 
     document.getElementById("imageInput").value = "";
 
@@ -158,6 +163,8 @@ export function showResult(canvas) {
 
     resultImage.classList.remove("hidden");
     resultPlaceholder.classList.add("hidden");
+    document.getElementById("resultDimensions").textContent =
+    `${canvas.width} × ${canvas.height} px`;
 
     setProcessingStatus("Procesamiento completado");
     setDownloadButtonEnabled(true);
