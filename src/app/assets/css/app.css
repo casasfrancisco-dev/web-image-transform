@@ -964,3 +964,40 @@ small, div {
     object-fit: contain;
     border-radius: 10px;
 }
+
+/* Clear button */
+#clearImage {
+    color: #cbd5e1;
+    border-color: #465164;
+    background-color: #252e3d;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+#clearImage:hover {
+    color: #ffffff;
+    background-color: #39465a;
+    border-color: #596b85;
+}
+
+/* Download button */
+#downloadButton {
+    color: #cbd5e1;
+    border-color: #465164;
+    background-color: #252e3d;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+#downloadButton:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: #39465a;
+    border-color: #596b85;
+}
+
+#downloadButton:disabled {
+    opacity: 0.65;
+    color: #929eb1;
+    background-color: #252e3d;
+    border-color: #394458;
+}
