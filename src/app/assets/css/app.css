@@ -251,6 +251,8 @@ body {
 }
 
 .comparison-card {
+    display: flex;
+    flex-direction: column;
     background: var(--panel-bg);
     border: 1px solid var(--border-color);
     border-radius: 9px;
@@ -267,6 +269,7 @@ body {
 }
 
 .comparison-image {
+    flex: 1;
     min-height: 235px;
     padding: 12px;
     display: flex;
