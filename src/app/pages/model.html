@@ -22,49 +22,256 @@
         <section class="flow-section">
 
             <h2>01. ¿Qué es Real-ESRGAN?</h2>
+            <p>
+                Real-ESRGAN es un modelo de inteligencia artificial basado en
+                aprendizaje profundo, diseñado para mejorar la calidad y resolución
+                de imágenes mediante técnicas de restauración.
+            </p>
 
+            <p>
+                A diferencia de los métodos tradicionales de interpolación,
+                que calculan nuevos píxeles a partir de los existentes,
+                Real-ESRGAN utiliza una red neuronal entrenada para reconstruir
+                detalles y mejorar imágenes que pueden presentar ruido,
+                desenfoque, compresión o pérdida de información.
+            </p>
+            <div class="flow-image">
+                <img src="assets/images/model/01-que-es-Real-ESRGAN.jpg"
+                    alt="Que es Real-ESRGAN">
+            </div>
         </section>
 
-        <!-- 02. Super Resolution -->
+        <hr class="flow-divider">
+
+        <!-- 02. Super Resolution -->   
         <section class="flow-section">
 
             <h2>02. Superresolución de imágenes</h2>
+            <p>
+                La superresolución de imágenes es una técnica de procesamiento
+                que permite aumentar las dimensiones de una imagen y generar
+                una versión de mayor resolución, buscando conservar y recuperar
+                detalles visuales.
+            </p>
 
+            <p>
+                En este proceso, Real-ESRGAN utiliza una red neuronal para
+                generar nuevos píxeles y reconstruir información visual,
+                obteniendo una imagen con mayor resolución que la original.
+            </p>
+
+            <p>
+                En Web Image Transform, esta técnica se utiliza para ampliar
+                las imágenes mediante un factor de escalado x4.
+            </p>        
+            <div class="flow-image">
+                <img src="assets/images/model/02-superresolucion-de-imagenes.jpg"
+                    alt="Inferencia mediante el modelo Real-ESRGAN">
+            </div>    
         </section>
+
+        <hr class="flow-divider">
 
         <!-- 03. Model architecture -->
         <section class="flow-section">
 
             <h2>03. Arquitectura del modelo</h2>
 
+            <p>
+                Real-ESRGAN utiliza redes neuronales profundas para analizar
+                y reconstruir información visual. Estas redes procesan los
+                datos de entrada mediante diferentes capas que permiten
+                identificar patrones y características de las imágenes.
+            </p>
+
+            <p>
+                La versión utilizada en Web Image Transform,
+                <strong>realesr-general-x4v3</strong>, está basada en la arquitectura
+                SRVGGNetCompact, una red neuronal convolucional diseñada para
+                tareas de superresolución de imágenes.
+            </p>
+
+            <p>
+                Esta arquitectura está compuesta por capas convolucionales
+                que transforman la información de entrada y una etapa final
+                de reconstrucción que permite generar una imagen con cuatro
+                veces más resolución en ancho y alto.
+            </p>
+
+            <div class="flow-image">
+                <img
+                    src="assets/images/model/03-arquitectura-del-modelo(1).jpg"
+                    alt="Arquitectura interna de Real-ESRGAN SRVGGNetCompact"
+                >
+            </div>
+
         </section>
+
+        <hr class="flow-divider">
 
         <!-- 04. Mathematical foundations -->
         <section class="flow-section">
 
             <h2>04. Fundamentos matemáticos y optimización</h2>
 
+            <p>
+                El funcionamiento de las redes neuronales como Real-ESRGAN
+                se relaciona con diferentes conceptos matemáticos,
+                especialmente el álgebra lineal, el cálculo diferencial
+                y la optimización.
+            </p>
+
+            <p>
+                Las imágenes se representan mediante matrices y tensores
+                que contienen los valores numéricos de sus píxeles.
+                En el caso de una imagen RGB, cada píxel contiene tres
+                componentes correspondientes a los canales de color rojo,
+                verde y azul.
+            </p>
+
+            <p>
+                Dentro de la red neuronal, las capas convolucionales
+                realizan operaciones matemáticas que combinan los valores
+                de una región de entrada con filtros o kernels. Estas
+                operaciones involucran multiplicaciones y sumas que
+                permiten extraer características visuales como bordes,
+                texturas y patrones.
+            </p>
+
+            <p>
+                La red también utiliza funciones de activación como PReLU,
+                que introducen no linealidad en el procesamiento y permiten
+                representar relaciones más complejas entre los datos.
+            </p>
+
+            <p>
+                Durante el entrenamiento, las funciones de pérdida permiten
+                medir las diferencias entre los resultados generados y las
+                imágenes de referencia. Mediante el cálculo de derivadas
+                y gradientes, los algoritmos de optimización ajustan los
+                pesos de la red neuronal para reducir el error.
+            </p>
+
+            <div class="flow-image">
+                <img
+                    src="assets/images/model/04-fundamentos-matematicos-y-optimizacion(4).jpg"
+                    alt="Fundamentos matematicos 4">
+            </div> 
+                Es importante mencionar que Web Image Transform utiliza
+                un modelo previamente entrenado. Por lo tanto, durante
+                la transformación de imágenes únicamente se realiza
+                la inferencia utilizando los parámetros aprendidos,
+                sin ejecutar nuevamente el proceso de entrenamiento
+                ni la optimización de sus pesos.
+            </p>
+
+            <div class="flow-image">
+                <img
+                    src="assets/images/model/04-fundamentos-matemáticos-y-optimización.jpg"
+                    alt="Fundamentos matematicos 4">
+            </div> 
         </section>
+
+        <hr class="flow-divider">
 
         <!-- 05. Scale -->
         <section class="flow-section">
 
-            <h2>05. Escalado x4</h2>
+            <h2>05. Resultado del escaladoo x4</h2>
+            <p>
+                El modelo utilizado en Web Image Transform aplica un factor
+                de escalado x4, lo que significa que el ancho y el alto de
+                la imagen resultante son cuatro veces mayores que los de
+                la imagen original.
+            </p>
 
+            <p>
+                Por ejemplo, una imagen original de 563 × 563 píxeles
+                produce una imagen resultante de 2252 × 2252 píxeles.
+            </p>
+
+            <p>
+                Este proceso permite obtener imágenes de mayor resolución,
+                conservando y reconstruyendo características visuales mediante
+                la red neuronal.
+            </p>
+            <div class="flow-image">
+                <img
+                    src="assets/images/model/05-escalado-x4.jpg"
+                    alt="Escaladox4"
+                >
+            </div>
         </section>
+
+        <hr class="flow-divider">
 
         <!-- 06. Implementation -->
         <section class="flow-section">
 
             <h2>06. Implementación en Web Image Transform</h2>
+            <p>
+                Para integrar Real-ESRGAN en Web Image Transform, se utiliza
+                el formato ONNX (Open Neural Network Exchange), que permite
+                almacenar y ejecutar modelos de aprendizaje profundo en
+                diferentes entornos.
+            </p>
 
+            <p>
+                La inferencia se realiza mediante ONNX Runtime Web, una
+                biblioteca que permite ejecutar modelos ONNX directamente
+                en navegadores compatibles.
+            </p>
+
+            <p>
+                La aplicación utiliza WebGPU como proveedor de ejecución
+                para aprovechar las capacidades de procesamiento de la GPU.
+                Esto permite realizar las operaciones del modelo directamente
+                en el navegador del usuario.
+            </p>
+
+            <p>
+                De esta manera, la imagen se procesa localmente, sin necesidad
+                de enviarla a un servidor externo para realizar la
+                superresolución.
+            </p>
+            <div class="flow-image">
+                <img
+                    src="assets/images/model/06-implementacion-en-web-image-transform.jpg"
+                    alt="Implementacion web image transform"
+                >
+            </div>
         </section>
+
+        <hr class="flow-divider">
 
         <!-- 07. Reference -->
         <section class="flow-section">
 
             <h2>07. Referencia</h2>
+            <p>
+                Wang, X., Xie, L., Dong, C., & Shan, Y. (2021).
+                <em>Real-ESRGAN: Training Real-World Blind Super-Resolution
+                with Pure Synthetic Data.</em>
+            </p>
 
+            <p>
+                @InProceedings
+            <br> {wang2021realesrgan,
+                <br>author    = {Xintao Wang and Liangbin Xie and Chao Dong and Ying Shan},
+                <br>title     = {Real-ESRGAN: Training Real-World Blind Super-Resolution with Pure Synthetic Data},
+                <br>booktitle = {International Conference on Computer Vision Workshops (ICCVW)},
+                <br>date      = {2021}
+            <br>}
+            </p>    
+
+            <p>
+                Repositorio oficial:
+                <a href="https://github.com/xinntao/Real-ESRGAN"
+                target="_blank"
+                rel="noopener noreferrer">
+                    Real-ESRGAN – GitHub
+                </a>
+            </p>
         </section>
 
     </div>
